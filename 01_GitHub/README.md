@@ -24,11 +24,33 @@ AutoRent автопрокат компаниясының негізгі проц
 - **REST API**: сыртқы жүйелер мен мобильді қосымшаға арналған.
 - **Қауіпсіздік**: рөлдер (әкімші, менеджер, механик), CSRF, құпиясөз хэші, аудит журналы.
 
-## Архитектура
+## Диаграммалар
 
+### Архитектура
 ![Архитектура](docs/diagrams/01_architecture.png)
 
-Басқа диаграммалар [`docs/diagrams`](docs/diagrams) папкасында: use case, ER, орналастыру, брондау күйлері, брондау алгоритмі, модульдер, тізбектілік. Бастапқы файлдары `docs/diagrams/src` ішінде.
+### Use case
+![Use case](docs/diagrams/02_usecase.png)
+
+### ER диаграммасы
+![ER](docs/diagrams/03_er.png)
+
+### Орналастыру
+![Орналастыру](docs/diagrams/04_deployment.png)
+
+### Брондау күйлері
+![Брондау күйлері](docs/diagrams/05_booking_states.png)
+
+### Брондау алгоритмі
+![Брондау алгоритмі](docs/diagrams/06_activity_booking.png)
+
+### Модульдер
+![Модульдер](docs/diagrams/07_modules.png)
+
+### Тізбектілік
+![Тізбектілік](docs/diagrams/08_sequence.png)
+
+Бастапқы файлдары `docs/diagrams/src` ішінде.
 
 ## Іске қосу
 
