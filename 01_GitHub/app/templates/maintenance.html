@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Техникалық қызмет{% endblock %}
+{% block content %}
+<h1>Техникалық қызмет көрсету</h1><p class="sub">ТО, жөндеу, шина ауыстыру және құжаттардың мерзімдері</p>
+<div class="panel"><h2>Ескертулер</h2>{% for lvl, car, text in alerts %}<div class="alert {{ lvl }}"><b>{{ car }}</b> — {{ text }}</div>{% else %}<p>Жоқ</p>{% endfor %}</div>
+<div class="panel"><table><tr><th>Көлік</th><th>Түрі</th><th>Сипаттамасы</th><th>Кезең</th><th>Құны</th><th>Күйі</th><th></th></tr>
+{% for m in rows %}<tr><td>{{ m.brand }} {{ m.model }}<br><span class="mono">{{ m.plate }}</span></td><td>{{ m.kind }}</td><td>{{ m.description }}</td><td class="mono">{{ m.start_date }} — {{ m.end_date }}</td><td>{{ m.cost|tg }}</td>
+<td><span class="badge b-{{ m.status }}">{{ {'planned':'Жоспарланған','in_progress':'Орындалуда','done':'Аяқталды'}[m.status] }}</span></td>
+<td>{% if m.status!='done' %}<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="done"><input type="hidden" name="mid" value="{{ m.id }}"><input name="cost" type="number" placeholder="құны" style="width:90px"><button class="btn gray">Аяқтау</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<form class="panel" method="post"><h2>Жоспарлау</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>Көлік<select name="car_id">{% for c in cars %}<option value="{{ c.id }}">{{ c.brand }} {{ c.model }} — {{ c.plate }}</option>{% endfor %}</select></label>
+<label>Түрі<select name="kind"><option>ТО</option><option>Жөндеу</option><option>Шина ауыстыру</option><option>Тазалау</option></select></label>
+<label>Басталуы<input type="date" name="start_date" value="{{ today }}" required></label><label>Аяқталуы<input type="date" name="end_date" value="{{ today }}" required></label>
+<label>Болжамды құны<input name="cost" type="number" style="width:110px"></label></div><br><label>Сипаттамасы<textarea name="description" rows="2"></textarea></label><br><br><button class="btn">Жоспарлау</button>
+<p class="hint">Жүйе көліктің жалда емес екенін және бұл күндері брондау жоқ екенін тексереді.</p></form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Жаңа брондау{% endblock %}
+{% block content %}
+<h1>Жаңа брондау</h1><p class="sub">1) кезеңді таңдаңыз → 2) бос көлікті таңдаңыз → 3) клиент пен қосымша қызметтер</p>
+<form class="panel row" method="get"><label>Алу уақыты<input type="datetime-local" name="start_at" value="{{ start }}"></label><label>Қайтару уақыты<input type="datetime-local" name="end_at" value="{{ end }}"></label>
+<label>Класс<select name="car_class"><option value="">Барлығы</option>{% for k,v in CLASSES.items() %}<option value="{{ k }}" {{ 'selected' if cls==k }}>{{ v.name }}</option>{% endfor %}</select></label><button class="btn gray">Бос көліктерді іздеу</button>
+<span class="sub" style="margin:0 0 8px">{{ days }} тәулік</span></form>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="start_at" value="{{ start }}"><input type="hidden" name="end_at" value="{{ end }}"><input type="hidden" name="car_class" value="{{ cls }}">
+<div class="panel"><h2>Бос көліктер ({{ cars|length }})</h2><table><tr><th></th><th>Көлік</th><th>Класс</th><th>Тәулігіне</th><th>Жеңілдік</th><th>Жалдау құны</th><th>Кепіл</th><th>Филиал</th></tr>
+{% for c in cars %}{% set q = quotes[c.id] %}<tr><td><input type="radio" name="car_id" value="{{ c.id }}" required {{ 'checked' if sel_car|string == c.id|string }}></td><td>{{ c.brand }} {{ c.model }} {{ c.year }}<br><span class="mono">{{ c.plate }}</span> · {{ c.transmission }}</td>
+<td>{{ CLASSES[c.car_class].name }}</td><td>{{ c.price_day|tg }}</td><td>{{ q.discount_pct }}%</td><td><b>{{ q.base_after|tg }}</b></td><td>{{ q.deposit|tg }}</td><td>{{ c.branch }}</td></tr>
+{% else %}<tr><td colspan="8">Бұл кезеңге бос көлік жоқ</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Клиент және шарттар</h2>
+<div class="row"><label>Клиент<select name="customer_id" required>{% for c in customers %}<option value="{{ c.id }}">{{ c.full_name }} ({{ c.iin }})</option>{% endfor %}</select></label>
+<label>Алу филиалы<select name="pickup_branch">{% for b in branches %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select></label>
+<label>Қайтару филиалы<select name="return_branch">{% for b in branches %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select></label></div>
+<p>Қосымша қызметтер (тәулігіне): {% for k,v in EXTRAS.items() %}<label style="margin-right:14px"><input type="checkbox" name="extras" value="{{ k }}"> {{ v[0] }} — {{ v[1]|tg }}</label>{% endfor %}</p>
+<p class="hint">Жүйе клиенттің жасын, жүргізу өтілін, куәлік мерзімін және қара тізімді таңдалған класс бойынша автоматты түрде тексереді. Жеңілдік: 3+ тәул. 5%, 7+ 10%, 14+ 15%, 30+ 20%.</p>
+<button class="btn">Брондау</button></div></form>
+<p><a href="{{ url_for('views.customers') }}">Жаңа клиентті тіркеу →</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "public_base.html" %}{% block content %}
+<form class="panel row" method="get"><input type="hidden" name="go" value="1"><label>Алу уақыты<input type="datetime-local" name="start_at" value="{{ start }}"></label><label>Қайтару уақыты<input type="datetime-local" name="end_at" value="{{ end }}"></label>
+<label>Класс<select name="car_class"><option value="">Кез келген</option>{% for k,v in CLASSES.items() %}<option value="{{ k }}" {{ 'selected' if cls==k }}>{{ v.name }}</option>{% endfor %}</select></label><button class="btn">Бос көліктерді көрсету</button></form>
+{% if err %}<div class="flash error">{{ err }}</div>{% endif %}
+{% if cars %}<div class="cards3">{% for c in cars %}{% set q = quotes[c.id] %}<div class="carcard"><h3>{{ c.brand }} {{ c.model }}</h3><p class="sub" style="margin:0 0 8px">{{ c.year }} · {{ CLASSES[c.car_class].name }} · {{ c.transmission }} · {{ c.seats }} орын · {{ c.branch }}</p>
+<div class="price">{{ q.base_after|tg }}</div><small>{{ q.days }} тәулікке · {{ c.price_day|tg }}/тәул.{{ (' · жеңілдік ' ~ q.discount_pct ~ '%') if q.discount_pct }}</small><br><small>Кепіл: {{ q.deposit|tg }}</small><br><br>
+<a class="btn" href="{{ url_for('public.form', car_id=c.id, start_at=start, end_at=end) }}">Таңдау</a></div>{% endfor %}</div>
+{% elif request.args.get('go') and not err %}<div class="panel">Бұл кезеңге бос көлік табылмады</div>{% endif %}
+{% endblock %}

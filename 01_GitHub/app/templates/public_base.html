@@ -1,0 +1,5 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoRent — көлік жалға алу</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><div class="pub">
+<div class="pubhead"><h1>AutoRent — Алматыда көлік жалға алу</h1><p>Онлайн брондау · Алматы орталығы мен әуежайда беру</p></div>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% block content %}{% endblock %}
+<p class="hint" style="text-align:center;margin-top:30px"><a href="{{ url_for('auth.login') }}">Қызметкерлерге кіру</a></p></div></body></html>

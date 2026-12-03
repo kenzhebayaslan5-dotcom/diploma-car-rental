@@ -1,0 +1,6 @@
+digraph G { rankdir=TB; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.35]; node[fontname="DejaVu Sans" fontsize=10 shape=record style=filled fillcolor="#eef3fc"]; edge[fontname="DejaVu Sans" fontsize=9 arrowhead=vee color="#4a5568"];
+init[label="{app/__init__.py|create_app()}"]; db[label="{db.py|get_db() · query() · execute()\laudit() · seed_demo_data()\l}"]; auth[label="{auth.py|login · logout\llogin_required · roles_required · CSRF\l}"];
+views[label="{views.py|dashboard · calendar · cars\lbookings · booking_new · booking_detail\lcontract · customers · maintenance · reports\l}"]; pub[label="{public.py|search · form · done\l}"]; api[label="{api.py|token_required\lavailable · create · get_booking · stats\l}"];
+r[label="{rental.py|quote() · rental_days() · discount_for()\lis_available() · available_cars()\lcheck_customer() · valid_iin()\lcreate_booking() · checkout() · checkin()\lreturn_charges() · balance() · alerts()\l}" fillcolor="#e1ecfd"];
+init->db; init->auth; init->views; init->pub; init->api; views->r; pub->r; api->r; auth->r; {views pub api r}->db;
+}

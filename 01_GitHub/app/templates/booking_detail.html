@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}Брондау №{{ b.id }}{% endblock %}
+{% block content %}
+<h1>Брондау №{{ b.id }} <span class="badge b-{{ b.status }}">{{ BSTATUS[b.status] }}</span></h1>
+<p class="sub">{{ b.brand }} {{ b.model }} <span class="mono">{{ b.plate }}</span> · {{ b.full_name }} ({{ b.phone }}) · <a href="{{ url_for('views.contract', booking_id=b.id) }}" target="_blank">📄 Жалдау шарты</a></p>
+<div class="grid2">
+<div class="panel"><h2>Шарттар және есеп</h2><table class="kv">
+<tr><td>Кезең</td><td class="mono">{{ b.start_at|dt }} — {{ b.end_at|dt }} ({{ b.days }} тәул.)</td></tr>
+<tr><td>Алу / қайтару</td><td>{{ b.pick_name }} → {{ b.ret_name }}</td></tr>
+<tr><td>Тариф</td><td>{{ b.price_day|tg }} × {{ b.days }}, жеңілдік {{ b.discount_pct }}% = <b>{{ b.base_cost|tg }}</b></td></tr>
+<tr><td>Қосымша қызметтер</td><td>{% for e in extras %}{{ EXTRAS[e][0] }}{{ ', ' if not loop.last }}{% else %}—{% endfor %} {{ ('= ' ~ (b.extras_cost|tg)) if extras }}</td></tr>
+<tr><td>Жалдау құны</td><td><b>{{ b.total|tg }}</b></td></tr><tr><td>Кепіл</td><td>{{ b.deposit|tg }}</td></tr>
+<tr><td>Қосымша төлемдер</td><td>{{ (b.extra_charges or 0)|tg }}</td></tr>
+<tr><td>Төленді / қалды</td><td>{{ bal.paid|tg }} / <b style="color:{{ '#c53030' if bal.left > 0 else '#1f8a4c' }}">{{ bal.left|tg }}</b></td></tr>
+<tr><td>Ұсталған кепіл</td><td>{{ bal.deposit_held|tg }}</td></tr></table>
+{% if charges %}<h2 style="margin-top:16px">Қайтарудағы есеп</h2><table class="kv">
+<tr><td>Жүрілді / лимит</td><td>{{ charges.driven }} / {{ charges.limit }} км</td></tr><tr><td>Лимиттен асқаны</td><td>{{ charges.over_km }} км × {{ cls.km_fee }} ₸ = {{ charges.km_fee|tg }}</td></tr>
+<tr><td>Кешігу</td><td>{{ charges.late_hours }} сағ = {{ charges.late_fee|tg }}</td></tr><tr><td>Жанармай</td><td>{{ charges.fuel_fee|tg }}</td></tr><tr><td>Зақым</td><td>{{ charges.damage|tg }}</td></tr><tr><td><b>Барлығы</b></td><td><b>{{ charges.total|tg }}</b></td></tr></table>{% endif %}
+</div>
+<div class="panel"><h2>Әрекеттер</h2>
+{% if g.user.role in ('admin','manager') %}
+{% if b.status=='reserved' %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="checkout"><h3>Көлікті беру (акт)</h3>
+<div class="row"><label>Жүріс, км<input name="mileage" type="number" value="{{ b.car_mileage }}" style="width:110px"></label><label>Жанармай, %<input name="fuel" type="number" value="100" style="width:80px"></label></div><br>
+<label>Көліктің күйі<textarea name="notes" rows="2" placeholder="сызаттар, ескертулер"></textarea></label><br><br><button class="btn">Беру</button></form>
+<form method="post" style="margin-top:10px"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn gray" name="action" value="cancel">Бас тарту</button> <button class="btn gray" name="action" value="no_show">Клиент келмеді</button></form>
+{% elif b.status=='active' %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="checkin"><h3>Көлікті қабылдау (акт)</h3>
+<p class="hint">Берілгенде: {{ b.out_mileage }} км, жанармай {{ b.out_fuel }}% · лимит {{ cls.km_limit * b.days }} км</p>
+<div class="row"><label>Жүріс, км<input name="mileage" type="number" value="{{ b.out_mileage }}" style="width:110px"></label><label>Жанармай, %<input name="fuel" type="number" value="100" style="width:80px"></label><label>Зақым құны, ₸<input name="damage" type="number" value="0" style="width:110px"></label></div><br>
+<label>Ескертпе<textarea name="notes" rows="2"></textarea></label><br><br><button class="btn">Қабылдау және есептеу</button></form>
+{% endif %}
+<form method="post" style="margin-top:16px"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="pay"><h3>Төлем тіркеу</h3>
+<div class="row"><label>Сома, ₸<input name="amount" type="number" value="{{ bal.left if bal.left > 0 else '' }}" style="width:120px"></label>
+<label>Түрі<select name="kind"><option value="rental">Жалдау</option><option value="deposit">Кепіл</option><option value="penalty">Қосымша төлем</option><option value="deposit_refund">Кепілді қайтару</option></select></label>
+<label>Тәсілі<select name="method"><option value="kaspi">Kaspi</option><option value="card">Карта</option><option value="cash">Қолма-қол</option></select></label><button class="btn ghost">Тіркеу</button></div></form>
+{% else %}<p>Әрекеттер тек менеджерге қолжетімді</p>{% endif %}
+</div></div>
+<div class="panel"><h2>Төлемдер</h2><table><tr><th>Уақыт</th><th>Түрі</th><th>Тәсілі</th><th>Сома</th><th>Қызметкер</th></tr>
+{% for p in pays %}<tr><td class="mono">{{ p.ts|dt }}</td><td>{{ {'rental':'Жалдау','deposit':'Кепіл','penalty':'Қосымша төлем','deposit_refund':'Кепілді қайтару'}[p.kind] }}</td><td>{{ p.method }}</td><td>{{ p.amount|tg }}</td><td>{{ p.username or '' }}</td></tr>{% else %}<tr><td colspan="5">Төлем жоқ</td></tr>{% endfor %}</table></div>
+{% endblock %}

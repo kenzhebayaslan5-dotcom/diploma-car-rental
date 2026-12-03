@@ -1,0 +1,5 @@
+{% extends "public_base.html" %}{% block content %}
+<div class="panel" style="text-align:center;padding:40px"><h1>✅ Брондау қабылданды</h1><p style="font-size:18px">Брондау нөмірі: <b>№{{ b.id }}</b></p>
+<p>{{ b.brand }} {{ b.model }} · {{ b.start_at|dt }} — {{ b.end_at|dt }}</p><p>Алу орны: {{ b.branch }}, {{ b.address }}</p>
+<p>Жалдау құны: <b>{{ b.total|tg }}</b> · кепіл {{ b.deposit|tg }} (көлікті алғанда төленеді)</p><p class="hint">Менеджер жақын арада сізге хабарласады. Көлікті алғанда жеке куәлік пен жүргізуші куәлігін ала келіңіз.</p></div>
+{% endblock %}

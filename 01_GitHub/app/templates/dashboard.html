@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Бақылау тақтасы{% endblock %}
+{% block content %}
+<h1>Бақылау тақтасы</h1><p class="sub">Автопарктің бүгінгі күйі және негізгі көрсеткіштер</p>
+<div class="cards">
+ <div class="card"><div class="n">{{ util }}%</div><div class="l">Автопарктің жүктемесі</div></div>
+ <div class="card"><div class="n">{{ by_status.get('available',0) }}/{{ cars_total }}</div><div class="l">Бос көліктер</div></div>
+ <div class="card"><div class="n">{{ by_status.get('rented',0) }}</div><div class="l">Жалдағы көліктер</div></div>
+ <div class="card"><div class="n">{{ by_status.get('maintenance',0) }}</div><div class="l">Қызмет көрсетуде</div></div>
+ <div class="card"><div class="n">{{ revenue_month|tg }}</div><div class="l">Осы айдағы түсім</div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h2>Бүгін және ертең беріледі</h2><table><tr><th>№</th><th>Көлік</th><th>Клиент</th><th>Уақыты</th></tr>
+{% for b in pickups %}<tr><td><a href="{{ url_for('views.booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.brand }} {{ b.model }}<br><span class="mono">{{ b.plate }}</span></td><td>{{ b.full_name }}</td><td class="mono">{{ b.start_at|dt }}</td></tr>
+{% else %}<tr><td colspan="4">Жоқ</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Бүгін және ертең қайтарылады</h2><table><tr><th>№</th><th>Көлік</th><th>Клиент</th><th>Қайтару</th></tr>
+{% for b in returns %}<tr><td><a href="{{ url_for('views.booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.brand }} {{ b.model }}<br><span class="mono">{{ b.plate }}</span></td><td>{{ b.full_name }}</td><td class="mono">{{ b.end_at|dt }}</td></tr>
+{% else %}<tr><td colspan="4">Жоқ</td></tr>{% endfor %}</table></div>
+</div>
+<div class="grid2">
+<div class="panel"><h2>Айлар бойынша түсім</h2>{% set mx = (months|map(attribute='s')|max) if months else 1 %}
+<div class="cols">{% for m in months %}<div><small>{{ (m.s/1000)|round|int }} мың</small><i style="height:{{ (150*m.s/mx)|round }}px"></i>{{ m.m }}</div>{% endfor %}</div></div>
+<div class="panel"><h2>Ескертулер</h2>{% for lvl, car, text in alerts %}<div class="alert {{ lvl }}"><b>{{ car }}</b> — {{ text }}</div>{% else %}<p>Ескертулер жоқ</p>{% endfor %}</div>
+</div>
+<div class="panel chart"><h2>Класстар бойынша түсім (барлық уақыт)</h2>{% set mx2 = (by_class|map(attribute='s')|max) if by_class else 1 %}
+{% for r in by_class %}<div class="row2"><div class="lbl">{{ CLASSES[r.k].name }}</div><div class="track"><i style="width:{{ (100*r.s/mx2)|round }}%"></i></div><div class="val">{{ r.s|tg }}</div></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "public_base.html" %}{% block content %}
+<div class="grid2"><form class="panel" method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><h2>Жүргізуші туралы мәлімет</h2>
+<div class="row"><label>Аты-жөні<input name="full_name" required value="{{ f.get('full_name','') }}" style="width:300px"></label><label>ЖСН<input name="iin" required maxlength="12" value="{{ f.get('iin','') }}"></label></div><br>
+<div class="row"><label>Туған күні<input type="date" name="birth_date" required value="{{ f.get('birth_date','') }}"></label><label>Телефон<input name="phone" required value="{{ f.get('phone','') }}"></label><label>Email<input name="email" value="{{ f.get('email','') }}"></label></div><br>
+<div class="row"><label>Куәлік №<input name="license_no" required value="{{ f.get('license_no','') }}"></label><label>Берілген күні<input type="date" name="license_issued" required value="{{ f.get('license_issued','') }}"></label><label>Жарамды мерзімі<input type="date" name="license_until" required value="{{ f.get('license_until','') }}"></label></div>
+<h2 style="margin-top:18px">Қосымша қызметтер</h2>{% for k,v in EXTRAS.items() %}<label style="display:block"><input type="checkbox" name="extras" value="{{ k }}" {{ 'checked' if k in q.extras }}> {{ v[0] }} — {{ v[1]|tg }}/тәул.</label>{% endfor %}
+<p><label><input type="checkbox" name="agree"> Жалдау шарттарымен және дербес деректерді өңдеумен келісемін</label></p><button class="btn">Брондау</button></form>
+<div class="panel"><h2>{{ car.brand }} {{ car.model }} {{ car.year }}</h2><table class="kv"><tr><td>Класс</td><td>{{ CLASSES[car.car_class].name }}</td></tr><tr><td>Кезең</td><td class="mono">{{ start|dt }} — {{ end|dt }}</td></tr>
+<tr><td>Тәулік</td><td>{{ q.days }}</td></tr><tr><td>Тариф</td><td>{{ car.price_day|tg }} × {{ q.days }} − {{ q.discount_pct }}%</td></tr><tr><td>Жалдау</td><td>{{ q.base_after|tg }}</td></tr>
+<tr><td>Қосымша қызметтер</td><td>{{ q.extras_cost|tg }}</td></tr><tr><td><b>Барлығы</b></td><td><b>{{ q.total|tg }}</b></td></tr><tr><td>Кепіл (қайтарылады)</td><td>{{ q.deposit|tg }}</td></tr>
+<tr><td>Талаптар</td><td>жасы {{ CLASSES[car.car_class].min_age }}+, өтілі {{ CLASSES[car.car_class].min_exp }}+ жыл</td></tr><tr><td>Беру орны</td><td>{{ car.branch }}</td></tr></table>
+<p class="hint">Қосымша қызметтерді таңдағаннан кейін соңғы сома брондау кезінде қайта есептеледі.</p></div></div>
+{% endblock %}

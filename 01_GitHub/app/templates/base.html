@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} — AutoRent</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="layout">
+<nav class="side">
+ <div class="logo"><b>Auto<span style="color:#60a5fa">Rent</span></b><small>Автопрокатты басқарудың ақпараттық жүйесі</small></div>
+ {% set ep = request.endpoint or '' %}
+ <a href="{{ url_for('views.dashboard') }}" class="{{ 'active' if ep=='views.dashboard' }}">📊 Бақылау тақтасы</a>
+ <a href="{{ url_for('views.calendar') }}" class="{{ 'active' if ep=='views.calendar' }}">🗓 Күнтізбе</a>
+ <a href="{{ url_for('views.bookings') }}" class="{{ 'active' if ep in ('views.bookings','views.booking_detail') }}">📄 Брондау және жалдау</a>
+ {% if g.user and g.user.role in ('admin','manager') %}<a href="{{ url_for('views.booking_new') }}" class="{{ 'active' if ep=='views.booking_new' }}">➕ Жаңа брондау</a>{% endif %}
+ <a href="{{ url_for('views.cars') }}" class="{{ 'active' if ep in ('views.cars','views.car_detail') }}">🚗 Автопарк</a>
+ <a href="{{ url_for('views.customers') }}" class="{{ 'active' if ep in ('views.customers','views.customer_detail') }}">👤 Клиенттер</a>
+ <a href="{{ url_for('views.maintenance') }}" class="{{ 'active' if ep=='views.maintenance' }}">🔧 Техникалық қызмет</a>
+ {% if g.user and g.user.role in ('admin','manager') %}<a href="{{ url_for('views.reports') }}" class="{{ 'active' if ep=='views.reports' }}">📈 Есептер</a>{% endif %}
+ {% if g.user and g.user.role=='admin' %}<a href="{{ url_for('views.audit_page') }}" class="{{ 'active' if ep=='views.audit_page' }}">📜 Аудит журналы</a>{% endif %}
+ <a href="{{ url_for('public.search') }}" target="_blank">🌐 Онлайн брондау беті</a>
+ {% if g.user %}<div class="user"><b>{{ g.user.full_name }}</b>{{ ROLE_NAMES[g.user.role] }} · <a href="{{ url_for('auth.logout') }}">Шығу</a></div>{% endif %}
+</nav>
+<main>{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+</div></body></html>

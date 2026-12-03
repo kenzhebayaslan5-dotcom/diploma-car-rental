@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.45 ranksep=0.8]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#eef3fc" color="#4a5568"]; edge[fontname="DejaVu Sans" fontsize=9 color="#4a5568"];
+subgraph cluster_u { label="Пайдаланушылар"; style="rounded,dashed"; color="#a0aec0"; cl[label="Клиент\n(браузер / смартфон)"]; mg[label="Менеджер"]; mc[label="Механик"]; ad[label="Әкімші"]; ext[label="Сыртқы жүйе /\nмобильді қосымша"]; }
+subgraph cluster_s { label="AutoRent сервері (Flask)"; style="rounded,filled"; fillcolor="#f4f7fd"; color="#1a56db";
+pub[label="Онлайн брондау беті\n(кірусіз)"]; web[label="Қызметкерлер интерфейсі\nRBAC · CSRF"]; api[label="REST API /api/v1\nBearer токен"];
+rules[label="Бизнес-ережелер (rental.py)\nбос болу · баға · клиент талаптары\nқайтару төлемдері · ескертулер", fillcolor="#e1ecfd"];
+bk[label="Брондау және жалдау"]; fl[label="Автопарк"]; cu[label="Клиенттер"]; pay[label="Төлемдер мен кепіл"]; mt[label="Техникалық қызмет"]; rep[label="Есептер мен күнтізбе"];
+db[label="SQLite ДҚ", shape=cylinder]; aud[label="Аудит журналы", shape=note]; }
+cl->pub[label="HTTPS"]; {mg mc ad}->web[label="HTTPS"]; ext->api[label="JSON"];
+pub->rules; web->{bk fl cu pay mt rep}; api->rules; bk->rules; mt->rules; pay->rules; {bk fl cu pay mt rep rules}->db; {web api pub}->aud;
+}

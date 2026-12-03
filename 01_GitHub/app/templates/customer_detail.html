@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ c.full_name }}{% endblock %}
+{% block content %}
+<h1>{{ c.full_name }} {% if c.blacklisted %}<span class="badge b-cancelled">Қара тізім</span>{% endif %}</h1>
+<p class="sub">ЖСН <span class="mono">{{ c.iin }}</span> · {{ c.phone }} · {{ c.email }}</p>
+<div class="grid2"><div class="panel"><h2>Жүргізуші туралы</h2><table class="kv"><tr><td>Жасы</td><td>{{ age }}</td></tr><tr><td>Куәлік №</td><td>{{ c.license_no }}</td></tr>
+<tr><td>Жүргізу өтілі</td><td>{{ exp }} жыл</td></tr><tr><td>Куәлік мерзімі</td><td>{{ c.license_until }}</td></tr></table>
+<p class="hint">Рұқсат етілген класстар: {% for k,v in CLASSES.items() if age >= v.min_age and exp >= v.min_exp %}{{ v.name }}{{ ', ' if not loop.last }}{% endfor %}</p></div>
+<form class="panel" method="post"><h2>Ескертпе</h2><input type="hidden" name="csrf" value="{{ csrf_token }}"><textarea name="notes" rows="3">{{ c.notes or '' }}</textarea>
+<p><label><input type="checkbox" name="blacklisted" {{ 'checked' if c.blacklisted }}> Қара тізімге қосу</label></p>{% if g.user.role in ('admin','manager') %}<button class="btn gray">Сақтау</button>{% endif %}</form></div>
+<div class="panel"><h2>Жалдау тарихы</h2><table><tr><th>№</th><th>Көлік</th><th>Кезең</th><th>Сома</th><th>Күйі</th></tr>
+{% for b in hist %}<tr><td><a href="{{ url_for('views.booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.brand }} {{ b.model }} <span class="mono">{{ b.plate }}</span></td><td class="mono">{{ b.start_at|dt }} — {{ b.end_at|dt }}</td><td>{{ (b.total + (b.extra_charges or 0))|tg }}</td><td><span class="badge b-{{ b.status }}">{{ BSTATUS[b.status] }}</span></td></tr>{% else %}<tr><td colspan="5">Жоқ</td></tr>{% endfor %}</table></div>
+{% endblock %}

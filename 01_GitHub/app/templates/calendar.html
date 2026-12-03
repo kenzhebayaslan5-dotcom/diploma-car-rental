@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Күнтізбе{% endblock %}
+{% block content %}
+<h1>Автопарктің бос болу күнтізбесі</h1><p class="sub">16 күндік көрініс · <span class="badge b-rented">жалда</span> <span class="badge b-reserved">броньдалған</span> <span class="badge b-maintenance">қызмет көрсету</span> <span class="badge">аяқталған</span> · қызыл сызық — қазір</p>
+<div class="panel cal">
+<div class="head"><div class="name"><b>Көлік</b></div><div class="days">{% for d in days %}<div class="{{ 'today' if d == days[2] }}">{{ d.strftime('%d.%m') }}</div>{% endfor %}</div></div>
+{% for r in bars %}<div class="line"><div class="name"><a href="{{ url_for('views.car_detail', car_id=r.c.id) }}">{{ r.c.brand }} {{ r.c.model }}</a><br><span class="mono">{{ r.c.plate }}</span> · {{ CLASSES[r.c.car_class].name }}</div>
+<div class="track"><div class="now" style="left:{{ now_left }}%"></div>
+{% for it in r.segs %}{% if it.b %}<a href="{{ url_for('views.booking_detail', booking_id=it.b.id) }}" class="bar {{ it.kind }}" style="left:{{ it.left }}%;width:{{ it.width }}%" title="№{{ it.b.id }} {{ it.b.full_name }}">№{{ it.b.id }} {{ it.b.full_name.split()[0] }}</a>
+{% else %}<div class="bar maintenance" style="left:{{ it.left }}%;width:{{ it.width }}%">{{ it.m.kind }}</div>{% endif %}{% endfor %}
+</div></div>{% endfor %}
+</div>
+{% endblock %}

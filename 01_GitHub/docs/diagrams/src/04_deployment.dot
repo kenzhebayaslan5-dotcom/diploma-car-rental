@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.6]; node[fontname="DejaVu Sans" fontsize=11 shape=box3d style=filled fillcolor="#eef3fc"]; edge[fontname="DejaVu Sans" fontsize=9];
+subgraph cluster_s { label="Сервер (VPS / бұлт)"; style=rounded; nginx[label="Nginx\nHTTPS (TLS)"]; app[label="Python 3.11\nFlask + Gunicorn\nAutoRent"]; db[label="SQLite → PostgreSQL" shape=cylinder]; nginx->app; app->db; }
+o1[label="Орталық кеңсе\nменеджер ПК"]; o2[label="Әуежай филиалы\nменеджер ПК / планшет"]; cl[label="Клиент\nсмартфон"]; ex[label="Сыртқы жүйелер\n(агрегатор, 1С)"];
+o1->nginx[label="HTTPS"]; o2->nginx[label="HTTPS"]; cl->nginx[label="HTTPS\n/book"]; ex->nginx[label="REST API"];
+}

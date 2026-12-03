@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.2 ranksep=1.1]; node[fontname="DejaVu Sans" fontsize=11]; edge[color="#4a5568" arrowhead=none];
+node[shape=box style="rounded,filled" fillcolor="#f4f7fd" color="#1a56db"]; C[label="👤 Клиент"]; M[label="👤 Менеджер"]; K[label="👤 Механик"]; A[label="👤 Әкімші"];
+subgraph cluster_s { label="AutoRent жүйесі"; style=rounded; color="#4a5568"; node[shape=ellipse style=filled fillcolor="#eef3fc" color="#4a5568"];
+u1[label="Бос көлікті іздеу"]; u2[label="Онлайн брондау"]; u3[label="Клиентті тіркеу"]; u4[label="Брондау құру"]; u5[label="Талаптарды тексеру\n(жас, өтіл, куәлік)"];
+u6[label="Төлем мен кепілді тіркеу"]; u7[label="Көлікті беру (акт)"]; u8[label="Көлікті қабылдау (акт)"]; u9[label="Қосымша төлемдерді есептеу"];
+u10[label="Жалдау шартын басып шығару"]; u11[label="Күнтізбені қарау"]; u12[label="ТО жоспарлау / аяқтау"]; u13[label="Автопаркті басқару"]; u14[label="Есептерді қарау"]; u15[label="Аудит журналы"]; }
+C->u1; C->u2; M->u3; M->u4; M->u6; M->u7; M->u8; M->u10; M->u11; M->u14; K->u12; K->u11; A->u13; A->u14; A->u15; A->u4;
+u2->u5[style=dashed arrowhead=vee label="«include»" fontsize=9]; u4->u5[style=dashed arrowhead=vee label="«include»" fontsize=9]; u8->u9[style=dashed arrowhead=vee label="«include»" fontsize=9];
+}

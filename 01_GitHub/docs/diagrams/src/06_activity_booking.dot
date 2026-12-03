@@ -1,0 +1,7 @@
+digraph G { graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.3 ranksep=0.32]; node[fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#eef3fc"]; edge[fontname="DejaVu Sans" fontsize=9];
+s[shape=circle label="" width=0.25 fillcolor=black]; a1[label="Клиент кезең мен класты таңдайды"]; a2[label="Бос көліктерді іздеу:\nброндау қиылысы ± 2 сағ буфер,\nжөндеу, көлік күйі"];
+d1[shape=diamond label="Бос көлік бар ма?" fillcolor="#f4f7fd"]; a3[label="Бағаны есептеу:\nтәулік × тариф − жеңілдік\n+ қосымша қызметтер, кепіл"]; a4[label="Клиент деректерін енгізу"];
+d2[shape=diamond label="ЖСН жарамды ма?" fillcolor="#f4f7fd"]; d3[shape=diamond label="Жасы, өтілі, куәлік\nмерзімі, қара тізім OK?" fillcolor="#f4f7fd"]; d4[shape=diamond label="Көлік әлі бос па?\n(қайта тексеру)" fillcolor="#f4f7fd"];
+ok[label="Брондау құрылды (reserved)\nаудит журналына жазу" fillcolor="#e3f4ea"]; er[label="Қате туралы хабар" fillcolor="#fde8e8"]; e[shape=doublecircle label="" width=0.2 fillcolor=black];
+s->a1->a2->d1; d1->a3[label="иә"]; d1->er[label="жоқ"]; a3->a4->d2; d2->d3[label="иә"]; d2->er[label="жоқ"]; d3->d4[label="иә"]; d3->er[label="жоқ"]; d4->ok[label="иә"]; d4->er[label="жоқ"]; ok->e; er->e;
+}

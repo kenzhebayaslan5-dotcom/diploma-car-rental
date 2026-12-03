@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Брондау{% endblock %}
+{% block content %}
+<h1>Брондау және жалдау</h1><p class="sub">{% for k,v in BSTATUS.items() %}<a href="?status={{ k }}">{{ v }}</a> · {% endfor %}<a href="?">Барлығы</a></p>
+<div class="panel"><table><tr><th>№</th><th>Көлік</th><th>Клиент</th><th>Кезең</th><th>Тәул.</th><th>Сомасы</th><th>Арна</th><th>Күйі</th></tr>
+{% for b in rows %}<tr><td><a href="{{ url_for('views.booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.brand }} {{ b.model }}<br><span class="mono">{{ b.plate }}</span></td><td>{{ b.full_name }}</td>
+<td class="mono">{{ b.start_at|dt }}<br>{{ b.end_at|dt }}</td><td>{{ b.days }}</td><td>{{ (b.total + (b.extra_charges or 0))|tg }}</td><td>{{ {'office':'Кеңсе','online':'Онлайн','api':'API'}[b.source] }}</td><td><span class="badge b-{{ b.status }}">{{ BSTATUS[b.status] }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}

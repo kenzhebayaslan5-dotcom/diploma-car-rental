@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Автопарк{% endblock %}
+{% block content %}
+<h1>Автопарк</h1><p class="sub">Көліктер, тарифтер, жүріс және құжаттардың мерзімі</p>
+<form class="panel row" method="get"><label>Класс<select name="class"><option value="">Барлығы</option>{% for k,v in CLASSES.items() %}<option value="{{ k }}" {{ 'selected' if f.get('class')==k }}>{{ v.name }}</option>{% endfor %}</select></label>
+<label>Күйі<select name="status"><option value="">Барлығы</option>{% for k,v in CSTATUS.items() %}<option value="{{ k }}" {{ 'selected' if f.get('status')==k }}>{{ v }}</option>{% endfor %}</select></label><button class="btn gray">Сүзу</button></form>
+<div class="panel"><table><tr><th>Көлік</th><th>Нөмір</th><th>Класс</th><th>Қорап</th><th>Тәулігіне</th><th>Жүріс</th><th>Келесі ТО</th><th>Филиал</th><th>Күйі</th></tr>
+{% for c in cars %}<tr><td><a href="{{ url_for('views.car_detail', car_id=c.id) }}">{{ c.brand }} {{ c.model }}</a> {{ c.year }}</td><td class="mono">{{ c.plate }}</td><td>{{ CLASSES[c.car_class].name }}</td><td>{{ c.transmission }}</td>
+<td>{{ c.price_day|tg }}</td><td>{{ c.mileage|num }} км</td><td>{{ c.next_service_km|num }} км</td><td>{{ c.branch }}</td><td><span class="badge b-{{ c.status }}">{{ CSTATUS[c.status] }}</span></td></tr>{% endfor %}</table></div>
+{% if g.user.role=='admin' %}
+<form class="panel" method="post"><h2>Көлік қосу</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>Марка<input name="brand" required></label><label>Модель<input name="model" required></label><label>Жылы<input name="year" type="number" value="2024" style="width:80px"></label>
+<label>Нөмір<input name="plate" required style="width:110px"></label><label>VIN<input name="vin" required maxlength="17"></label>
+<label>Класс<select name="car_class">{% for k,v in CLASSES.items() %}<option value="{{ k }}">{{ v.name }}</option>{% endfor %}</select></label></div><br>
+<div class="row"><label>Қорап<select name="transmission"><option>Автомат</option><option>Механика</option></select></label><label>Отын<select name="fuel"><option>Бензин</option><option>Дизель</option><option>Гибрид</option><option>Электр</option></select></label>
+<label>Орын<input name="seats" type="number" value="5" style="width:60px"></label><label>Түсі<input name="color" style="width:90px"></label><label>Тәулігіне, ₸<input name="price_day" type="number" required style="width:100px"></label>
+<label>Жүріс<input name="mileage" type="number" value="0" style="width:90px"></label><label>Келесі ТО, км<input name="next_service_km" type="number" value="10000" style="width:100px"></label></div><br>
+<div class="row"><label>Сақтандыру мерзімі<input name="insurance_until" type="date" required></label><label>Техбайқау мерзімі<input name="inspection_until" type="date" required></label>
+<label>Филиал<select name="branch_id">{% for b in branches %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select></label><button class="btn">Қосу</button></div></form>
+{% endif %}
+{% endblock %}

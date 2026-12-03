@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.5]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled"]; edge[fontname="DejaVu Sans" fontsize=9];
+s[shape=circle label="" width=0.2 style=filled fillcolor=black]; r[label="reserved\nБроньдалған" fillcolor="#fdf3e1"]; a[label="active\nЖалға берілді" fillcolor="#e1ecfd"]; c[label="completed\nАяқталды" fillcolor="#e3f4ea"];
+x[label="cancelled\nБас тартылды" fillcolor="#fde8e8"]; n[label="no_show\nКелмеді" fillcolor="#fde8e8"]; e[shape=doublecircle label="" width=0.2 style=filled fillcolor=black];
+s->r[label="брондау құру\n(бос болу + талаптар)"]; r->a[label="checkout: төлем + кепіл\nтөленген, акт"]; a->c[label="checkin: жүріс, жанармай,\nкешігу, зақым → есеп"];
+r->x[label="бас тарту"]; r->n[label="клиент келмеді"]; c->e; x->e; n->e;
+}

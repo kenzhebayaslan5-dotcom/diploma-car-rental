@@ -1,0 +1,13 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><title>Шарт №{{ b.bid }}</title>
+<style>body{font-family:"Times New Roman",serif;max-width:800px;margin:30px auto;font-size:14px;line-height:1.5}h1{text-align:center;font-size:18px}table{width:100%;border-collapse:collapse}td{border:1px solid #999;padding:5px 8px}.sign{display:flex;justify-content:space-between;margin-top:40px}button{margin-bottom:20px}@media print{button{display:none}}</style></head>
+<body><button onclick="window.print()">Басып шығару</button>
+<h1>КӨЛІК ҚҰРАЛЫН ЖАЛҒА БЕРУ ШАРТЫ № {{ b.bid }}</h1><p style="text-align:right">Алматы қ., {{ today }}</p>
+<p>«AutoRent» (бұдан әрі – Жалға беруші) және <b>{{ b.full_name }}</b> (ЖСН {{ b.iin }}, жүргізуші куәлігі № {{ b.license_no }}, бұдан әрі – Жалға алушы) төмендегілер туралы осы шартты жасасты.</p>
+<p><b>1. Шарттың нысаны.</b> Жалға беруші Жалға алушыға төмендегі көлікті уақытша иелену мен пайдалануға береді:</p>
+<table><tr><td>Марка, модель, жылы</td><td>{{ b.brand }} {{ b.model }}, {{ b.year }}</td></tr><tr><td>Мемлекеттік нөмірі</td><td>{{ b.plate }}</td></tr><tr><td>VIN</td><td>{{ b.vin }}</td></tr><tr><td>Түсі</td><td>{{ b.color }}</td></tr></table>
+<p><b>2. Жалдау мерзімі:</b> {{ b.start_at|dt }} бастап {{ b.end_at|dt }} дейін ({{ b.days }} тәулік). Беру орны: {{ b.pick_name }}, {{ b.pick_addr }}.</p>
+<p><b>3. Төлем.</b> Тәулігіне {{ b.price_day|tg }}, жеңілдік {{ b.discount_pct }}%. Жалдау құны: {{ b.base_cost|tg }}; қосымша қызметтер ({% for e in extras %}{{ EXTRAS[e][0] }}{{ ', ' if not loop.last }}{% else %}жоқ{% endfor %}): {{ b.extras_cost|tg }}. <b>Барлығы: {{ b.total|tg }}</b>. Кепіл: {{ b.deposit|tg }}, көлік зақымсыз қайтарылғаннан кейін қайтарылады.</p>
+<p><b>4. Шектеулер.</b> Жүріс лимиті – тәулігіне {{ cls.km_limit }} км, асқан әр км үшін {{ cls.km_fee }} ₸. Кешігуге 60 минут рұқсат етіледі, одан кейін әр басталған сағат үшін тәуліктік тарифтің 10%-ы алынады. Көлік берілген деңгейдегі жанармаймен қайтарылуы тиіс, жетпеген әр литр үшін 300 ₸ алынады.</p>
+<p><b>5. Тараптардың міндеттері.</b> Жалға алушы көлікті жол жүрісі ережелеріне сәйкес пайдалануға, үшінші тұлғаларға бермеуге, жол-көлік оқиғасы туралы дереу хабарлауға міндетті. Айыппұлдар мен зақымдар үшін Жалға алушы жауап береді.</p>
+<div class="sign"><div>Жалға беруші: ____________</div><div>Жалға алушы: ____________ / {{ b.full_name }}</div></div>
+<p style="font-size:11px;color:#777;margin-top:30px">Шарт үлгісі оқу мақсатында жасалды.</p></body></html>

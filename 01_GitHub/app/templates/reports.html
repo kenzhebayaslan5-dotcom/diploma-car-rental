@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Есептер{% endblock %}
+{% block content %}
+<h1>Есептер</h1><p class="sub">Кезең: {% for d in [30,90,180] %}<a href="?days={{ d }}" style="{{ 'font-weight:700' if d==period }}">{{ d }} күн</a> · {% endfor %}</p>
+<div class="cards"><div class="card"><div class="n">{{ totals.rev|tg }}</div><div class="l">Түсім</div></div><div class="card"><div class="n">{{ totals.mcost|tg }}</div><div class="l">Қызмет көрсету шығыны</div></div>
+<div class="card"><div class="n">{{ (totals.rev - totals.mcost)|tg }}</div><div class="l">Жалпы табыс</div></div><div class="card"><div class="n">{{ totals.util }}%</div><div class="l">Орташа жүктеме</div></div></div>
+<div class="panel"><h2>Көліктер бойынша тиімділік</h2><table><tr><th>Көлік</th><th>Класс</th><th>Жалдау</th><th>Тәулік</th><th>Жүктеме</th><th>Түсім</th><th>ТО шығыны</th><th>Табыс</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('views.car_detail', car_id=r.id) }}">{{ r.brand }} {{ r.model }}</a> <span class="mono">{{ r.plate }}</span></td><td>{{ CLASSES[r.car_class].name }}</td><td>{{ r.n }}</td><td>{{ r.d }}</td>
+<td><div class="bar"><i style="width:{{ [r.util,100]|min }}%;background:linear-gradient(90deg,#1a56db,#60a5fa)"></i></div>{{ r.util }}%</td><td>{{ r.rev|tg }}</td><td>{{ r.mcost|tg }}</td><td><b>{{ r.profit|tg }}</b></td></tr>{% endfor %}</table></div>
+<div class="grid2"><div class="panel chart"><h2>Төлем тәсілдері</h2>{% set mx = (by_method|map(attribute='s')|max) if by_method else 1 %}
+{% for r in by_method %}<div class="row2"><div class="lbl">{{ {'kaspi':'Kaspi','card':'Карта','cash':'Қолма-қол'}[r.method] }}</div><div class="track"><i style="width:{{ (100*r.s/mx)|round }}%"></i></div><div class="val">{{ r.s|tg }}</div></div>{% endfor %}</div>
+<div class="panel chart"><h2>Қосымша қызметтерден түсім</h2>{% set mx3 = (extras.values()|max) if extras else 1 %}
+{% for k, v in extras.items() %}<div class="row2"><div class="lbl">{{ EXTRAS[k][0] }}</div><div class="track"><i style="width:{{ (100*v/mx3)|round }}%"></i></div><div class="val">{{ v|tg }}</div></div>{% endfor %}
+<h2 style="margin-top:14px">Брондау арналары</h2>{% for r in by_source %}<span class="badge">{{ {'office':'Кеңсе','online':'Онлайн','api':'API'}[r.source] }}: {{ r.n }}</span> {% endfor %}</div></div>
+{% endblock %}

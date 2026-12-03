@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{{ c.brand }} {{ c.model }}{% endblock %}
+{% block content %}
+<h1>{{ c.brand }} {{ c.model }} {{ c.year }}</h1><p class="sub"><span class="mono">{{ c.plate }}</span> · VIN <span class="mono">{{ c.vin }}</span> · {{ CLASSES[c.car_class].name }} · {{ c.branch }} · <span class="badge b-{{ c.status }}">{{ CSTATUS[c.status] }}</span></p>
+<div class="cards"><div class="card"><div class="n">{{ stats.n }}</div><div class="l">Аяқталған жалдау</div></div><div class="card"><div class="n">{{ stats.d }}</div><div class="l">Жалдағы тәуліктер</div></div>
+<div class="card"><div class="n">{{ stats.rev|tg }}</div><div class="l">Жалпы түсім</div></div><div class="card"><div class="n">{{ c.mileage|num }} км</div><div class="l">Жүріс</div></div></div>
+<div class="grid2">
+<form class="panel" method="post"><h2>Сипаттамалар және тариф</h2><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<table class="kv"><tr><td>Қорап / отын / орын</td><td>{{ c.transmission }} / {{ c.fuel }} / {{ c.seats }}</td></tr><tr><td>Түсі</td><td>{{ c.color }}</td></tr>
+<tr><td>Кепіл / жүріс лимиті</td><td>{{ CLASSES[c.car_class].deposit|tg }} / {{ CLASSES[c.car_class].km_limit }} км/тәул.</td></tr>
+<tr><td>Тәулігіне, ₸</td><td><input name="price_day" type="number" value="{{ c.price_day|int }}" {{ 'disabled' if g.user.role not in ('admin','manager') }}></td></tr>
+<tr><td>Келесі ТО, км</td><td><input name="next_service_km" type="number" value="{{ c.next_service_km }}"></td></tr>
+<tr><td>Сақтандыру мерзімі</td><td><input name="insurance_until" type="date" value="{{ c.insurance_until }}"></td></tr>
+<tr><td>Техбайқау мерзімі</td><td><input name="inspection_until" type="date" value="{{ c.inspection_until }}"></td></tr>
+<tr><td>Күйі</td><td><select name="status">{% for k in ['available','maintenance','inactive'] %}<option value="{{ k }}" {{ 'selected' if c.status==k }}>{{ CSTATUS[k] }}</option>{% endfor %}</select></td></tr></table>
+{% if g.user.role in ('admin','manager') %}<br><button class="btn">Сақтау</button> <a class="btn ghost" href="{{ url_for('views.booking_new', car_class=c.car_class) }}">Брондау →</a>{% endif %}</form>
+<div class="panel"><h2>Техникалық қызмет тарихы</h2><table><tr><th>Түрі</th><th>Күні</th><th>Құны</th><th>Күйі</th></tr>
+{% for m in mnt %}<tr><td>{{ m.kind }}<br><small>{{ m.description }}</small></td><td class="mono">{{ m.start_date }}</td><td>{{ m.cost|tg }}</td><td><span class="badge b-{{ m.status }}">{{ m.status }}</span></td></tr>{% else %}<tr><td colspan="4">Жоқ</td></tr>{% endfor %}</table></div>
+</div>
+<div class="panel"><h2>Жалдау тарихы</h2><table><tr><th>№</th><th>Клиент</th><th>Кезең</th><th>Сома</th><th>Күйі</th></tr>
+{% for b in hist %}<tr><td><a href="{{ url_for('views.booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.full_name }}</td><td class="mono">{{ b.start_at|dt }} — {{ b.end_at|dt }}</td><td>{{ (b.total + (b.extra_charges or 0))|tg }}</td><td><span class="badge b-{{ b.status }}">{{ BSTATUS[b.status] }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}
