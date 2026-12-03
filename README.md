@@ -33,3 +33,4 @@
 ### 4. Sequence: Көлікті брондау
 ![Sequence](diagrams/04-sequence.png)
 
+> Жаңартылған жоба (AutoRent): [01_GitHub](01_GitHub/README.md)
